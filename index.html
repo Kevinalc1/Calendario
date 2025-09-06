@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Organizador</h1>
+                <p>Kevin V. F. de Alcantara</p>
+                <div class="theme-switcher-container">
+                    <span>Modo Escuro</span>
+                    <label class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="search-container">
+                    <input type="search" id="search-input" placeholder="Buscar tarefas ou gastos...">
+                </div>
+            </div>
+
+            <section id="agenda">
+                <h2>Agenda / Tarefas</h2>
+                <div class="collapsible-content">
+                    <form id="agenda-form" class="agenda-form">
+                        <input type="text" id="nova-tarefa-input" placeholder="Descrição da tarefa" required>
+                        <input type="date" id="tarefa-data-input" required>
+                        <select id="tarefa-classificacao" required>
+                            <option value="verde" selected>Pouco Importante</option>
+                            <option value="amarelo">Importante</option>
+                            <option value="vermelho">Urgente</option>
+                        </select>
+                        <button type="submit">Adicionar Tarefa</button>
+                    </form>
+                    <ul id="lista-tarefas" class="lista-itens">
+                        <!-- Tarefas aparecem aqui -->
+                    </ul>
+                    <div class="resumo-tarefas">
+                        <p>Progresso do Mês: <span id="resumo-progresso-tarefas">0/0</span></p>
+                        <div class="progress-bar-container">
+                            <div id="task-progress-bar" class="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="proximos-dias">
+                <h2>Próximos 7 Dias</h2>
+                <div class="collapsible-content">
+                    <ul id="lista-proximos-dias" class="lista-itens">
+                        <!-- Tarefas dos próximos 7 dias aparecerão aqui -->
+                    </ul>
+                </div>
+            </section>
+
+            <section id="gastos">
+                <h2>Controle de Gastos</h2>
+                <div class="collapsible-content">
+                    <form id="gastos-form" class="gastos-form">
+                        <input type="text" id="gasto-descricao" placeholder="Descrição do gasto" required>
+                        <input type="number" id="gasto-valor" placeholder="Valor (R$)" step="0.01" required>
+                        <input type="date" id="gasto-data" required>
+                        <select id="gasto-classificacao" required>
+                            <option value="verde" selected>Pouco Importante</option>
+                            <option value="amarelo">Importante</option>
+                            <option value="vermelho">Urgente</option>
+                        </select>
+                        <button type="submit">Adicionar Gasto</button>
+                    </form>
+                    <div class="tabela-container">
+                        <table class="tabela-gastos">
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th class="valor-gasto">Valor</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpo-tabela-gastos"></tbody>
+                        </table>
+                    </div>
+                    <div class="resumo-financeiro">
+                        <h4>Resumo</h4>
+                        <div class="resumo-grafico">
+                            <div id="grafico-verde" class="grafico-barra" title="Pouco Importante"></div>
+                            <div id="grafico-amarelo" class="grafico-barra" title="Importante"></div>
+                            <div id="grafico-vermelho" class="grafico-barra" title="Urgente"></div>
+                        </div>
+                        <p>Total Gasto: <span id="resumo-total">R$ 0,00</span></p>
+                        <p>Maior Gasto: <span id="resumo-maior-gasto">-</span></p>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <div class="calendario-header">
+                <button id="prev-month-btn">&lt;</button>
+                <h3 id="mes-ano-titulo"></h3>
+                <button id="hoje-btn">Hoje</button>
+                <button id="print-btn">Imprimir</button>
+                <button id="export-csv-btn" title="Exportar CSV">📤</button>
+                <button id="next-month-btn">&gt;</button>
+            </div>
+            <div id="calendario-grid" class="calendario-grid">
+                <!-- Dias da semana e do mês serão gerados aqui -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Estrutura da Janela Modal -->
+    <div id="modal-container" class="modal-container">
+        <div class="modal-content">
+            <button id="modal-close-btn" class="modal-close-btn">&times;</button>
+            <h3 id="modal-title">Eventos do Dia</h3>
+            <div id="modal-body">
+                <!-- Detalhes do evento aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Estrutura do Modal de Edição -->
+    <div id="edit-modal-container" class="modal-container">
+        <div class="modal-content">
+            <button id="edit-modal-close-btn" class="modal-close-btn">&times;</button>
+            <h3 id="edit-modal-title">Editar Item</h3>
+            <form id="edit-form">
+                <!-- Campos do formulário serão inseridos aqui via JS -->
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
